@@ -22,3 +22,4 @@ The browser needs internet access to load the amCharts 5 library from its CDN. T
 
 ## Deployment note
 The supplied package runs locally. If the instructor requires a publicly accessible remote server, deploy the Flask app and SQLite database to an approved hosting service and update the submission's running-application link.
+# superstore-dashboard

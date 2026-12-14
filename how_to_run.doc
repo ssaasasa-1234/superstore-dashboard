@@ -1,0 +1,11 @@
+HOW TO RUN - GLOBAL SUPERSTORE DASHBOARD
+
+1. Extract Global_Superstore_Dashboard.zip.
+2. Install Python 3.9 or newer.
+3. Open Command Prompt or Terminal inside the extracted folder.
+4. Run: pip install -r requirements.txt
+5. Run: python init_db.py
+6. Run: python app.py
+7. Open this address in your browser: http://127.0.0.1:5000
+
+The SQLite database is built from data/superstore.csv.zip. Internet access is needed for the amCharts 5 CDN. To stop the server, press Ctrl+C in the terminal.

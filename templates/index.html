@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Superstore | Performance Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script><script src="https://cdn.amcharts.com/lib/5/xy.js"></script><script src="https://cdn.amcharts.com/lib/5/percent.js"></script><script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head><body><div class="app-shell">
+<aside class="sidebar"><div class="brand"><div class="brand-mark">GS</div><div><b>GLOBAL</b><span>SUPERSTORE</span></div></div>
+<div class="side-label">WORKSPACE</div><a class="nav-item active" href="#overview"><span>▦</span> Overview</a><a class="nav-item" href="#performance"><span>◷</span> Performance</a><a class="nav-item" href="#products"><span>◇</span> Products</a><div class="sidebar-note"><small>DATASET</small><b>Global Superstore</b><span>2011 — 2014 · 7 Markets</span></div>
+</aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">BUSINESS INTELLIGENCE / OVERVIEW</div><h1>Sales & Profitability</h1><p>Explore performance across markets, products and customer segments.</p></div><div class="live-pill"><i></i> DATA CONNECTED</div></header>
+<section class="filter-panel" id="overview"><div class="filter-heading"><div><h2>Filters</h2><p>Refine every metric and chart below</p></div><button id="reset" class="reset-btn">↺ Reset filters</button></div><div class="filters">
+<label>YEAR<select id="year"><option value="All">All years</option>{% for x in options.year %}<option value="{{x}}">{{x}}</option>{% endfor %}</select></label>
+<label>MARKET<select id="market"><option value="All">All markets</option>{% for x in options.market %}<option>{{x}}</option>{% endfor %}</select></label>
+<label>REGION<select id="region"><option value="All">All regions</option>{% for x in options.region %}<option>{{x}}</option>{% endfor %}</select></label>
+<label>CATEGORY<select id="category"><option value="All">All categories</option>{% for x in options.category %}<option>{{x}}</option>{% endfor %}</select></label>
+<label>SEGMENT<select id="segment"><option value="All">All segments</option>{% for x in options.segment %}<option>{{x}}</option>{% endfor %}</select></label>
+<label>SHIP MODE<select id="ship_mode"><option value="All">All ship modes</option>{% for x in options.ship_mode %}<option>{{x}}</option>{% endfor %}</select></label>
+</div></section>
+<section class="kpi-grid"><article class="kpi-card"><div class="kpi-top"><span>Total Sales</span><span class="kpi-icon blue">＄</span></div><strong id="sales">—</strong><small>Revenue generated</small></article><article class="kpi-card"><div class="kpi-top"><span>Total Profit</span><span class="kpi-icon green">↗</span></div><strong id="profit">—</strong><small>Net profit</small></article><article class="kpi-card"><div class="kpi-top"><span>Profit Margin</span><span class="kpi-icon purple">％</span></div><strong id="margin">—</strong><small>Profit as % of sales</small></article><article class="kpi-card"><div class="kpi-top"><span>Total Orders</span><span class="kpi-icon orange">▤</span></div><strong id="orders">—</strong><small id="customers">— customers</small></article></section>
+<section class="section-head" id="performance"><div><div class="eyebrow">TIME SERIES</div><h2>Performance Overview</h2></div><span class="section-tag">MONTHLY ANALYSIS</span></section>
+<section class="chart-grid"><article class="chart-card full"><div class="chart-title"><div><h3>Sales & Profit Trend</h3><p>Monthly revenue and profit over time</p></div><span class="chart-unit">USD</span></div><div id="trend" class="chart trend-chart"></div></article>
+<article class="chart-card"><div class="chart-title"><div><h3>Profit by Sub-Category</h3><p>Identify strongest and weakest product lines</p></div></div><div id="subcategory" class="chart"></div></article>
+<article class="chart-card"><div class="chart-title"><div><h3>Sales by Customer Segment</h3><p>Contribution to total sales</p></div></div><div id="segments" class="chart"></div></article>
+</section>
+<section class="section-head" id="products"><div><div class="eyebrow">PRODUCT & MARKET INSIGHTS</div><h2>Explore the Business</h2></div><span class="section-tag">FILTER RESPONSIVE</span></section>
+<section class="chart-grid"><article class="chart-card"><div class="chart-title"><div><h3>Top 10 Products</h3><p>Ranked by sales value</p></div></div><div id="products-chart" class="chart"></div></article>
+<article class="chart-card"><div class="chart-title"><div><h3>Sales by Market</h3><p>Compare geographic performance</p></div></div><div id="markets" class="chart"></div></article>
+<article class="chart-card"><div class="chart-title"><div><h3>Orders by Shipping Mode</h3><p>Order distribution by delivery method</p></div></div><div id="shipping" class="chart"></div></article>
+<article class="chart-card"><div class="chart-title"><div><h3>Discount vs. Profit</h3><p>Explore the relationship by category</p></div></div><div id="discount" class="chart"></div></article></section>
+<footer><span>GLOBAL SUPERSTORE ANALYTICS</span><span>Flask · SQLite · amCharts 5</span></footer>
+</main></div><script src="{{ url_for('static', filename='dashboard.js') }}"></script></body></html>
